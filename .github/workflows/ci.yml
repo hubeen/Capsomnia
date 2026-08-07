@@ -66,7 +66,6 @@ jobs:
       - name: Build and test with Xcode 15.2
         run: |
           sudo xcode-select -s /Applications/Xcode_15.2.app
-          test "$(uname -m)" = "x86_64"
           swift --version | tee "$RUNNER_TEMP/swift-version"
           grep -Eq 'Swift version 5\.9(\.| )' "$RUNNER_TEMP/swift-version"
           xcodebuild -version | tee "$RUNNER_TEMP/xcode-version"
