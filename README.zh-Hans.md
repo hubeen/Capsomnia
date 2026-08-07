@@ -15,8 +15,8 @@
 
 <p align="center">
   <a href="https://github.com/fuji-mak/Capsomnia/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/fuji-mak/Capsomnia/ci.yml?branch=main&style=flat-square&label=CI&labelColor=111111&color=b7ff3c"></a>
-  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-b7ff3c?style=flat-square&labelColor=111111">
-  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-b7ff3c?style=flat-square&labelColor=111111">
+  <img alt="macOS 13.5+" src="https://img.shields.io/badge/macOS-13.5%2B-b7ff3c?style=flat-square&labelColor=111111">
+  <img alt="Swift 5.9" src="https://img.shields.io/badge/Swift-5.9-b7ff3c?style=flat-square&labelColor=111111">
   <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/License-MIT-b7ff3c?style=flat-square&labelColor=111111"></a>
 </p>
 
@@ -46,7 +46,8 @@ Capsomnia本身不会发起网络请求、收集遥测数据，也不需要账�
 
 要求：
 
-- 搭载Apple芯片、运行macOS 14或更高版本的Mac
+- 上游签名软件包：运行macOS 14或更高版本的Apple芯片Mac
+- 此分支的源代码安装：运行macOS 13.5或更高版本的Intel Mac
 - 安装时拥有管理员权限
 
 安装已签名的软件包：
@@ -60,15 +61,17 @@ Capsomnia本身不会发起网络请求、收集遥测数据，也不需要账�
 
 ## 从源代码构建
 
-开发者仍可从源代码安装，需要Swift 6工具链：
+源代码安装需要Xcode 15附带的Swift 5.9工具链：
 
 ```sh
-git clone https://github.com/fuji-mak/Capsomnia.git
+git clone --branch macos13-intel https://github.com/hubeen/Capsomnia.git
 cd Capsomnia
 ./scripts/install.sh
 ```
 
 源代码安装器会在本地构建`Capsomnia.app`，将其放入`~/Applications/`，安装同样的辅助程序和sudoers规则，并启动用户LaunchAgent。
+
+所有权规则和必需的 Intel 硬件检查清单请参阅 [`INTEL-MACOS13-VALIDATION.md`](INTEL-MACOS13-VALIDATION.md)。
 
 ## 功能
 

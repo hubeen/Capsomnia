@@ -15,8 +15,8 @@
 
 <p align="center">
   <a href="https://github.com/fuji-mak/Capsomnia/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/fuji-mak/Capsomnia/ci.yml?branch=main&style=flat-square&label=CI&labelColor=111111&color=b7ff3c"></a>
-  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-b7ff3c?style=flat-square&labelColor=111111">
-  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-b7ff3c?style=flat-square&labelColor=111111">
+  <img alt="macOS 13.5+" src="https://img.shields.io/badge/macOS-13.5%2B-b7ff3c?style=flat-square&labelColor=111111">
+  <img alt="Swift 5.9" src="https://img.shields.io/badge/Swift-5.9-b7ff3c?style=flat-square&labelColor=111111">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-b7ff3c?style=flat-square&labelColor=111111"></a>
 </p>
 
@@ -44,7 +44,8 @@ Capsomnia itself does not make network requests, collect telemetry, or require a
 
 Requirements:
 
-- Apple silicon Mac with macOS 14 or later
+- Signed upstream package: Apple silicon Mac with macOS 14 or later
+- This fork's source install: Intel Mac with macOS 13.5 or later
 - Administrator access during installation
 
 Install the signed package:
@@ -58,15 +59,17 @@ The package build and install scripts are public in [`scripts/build-pkg.sh`](scr
 
 ## Build From Source
 
-Developer source install still works and requires a Swift 6 toolchain:
+Developer source install requires the Swift 5.9 toolchain included with Xcode 15:
 
 ```sh
-git clone https://github.com/fuji-mak/Capsomnia.git
+git clone --branch macos13-intel https://github.com/hubeen/Capsomnia.git
 cd Capsomnia
 ./scripts/install.sh
 ```
 
 The source installer builds `Capsomnia.app` locally, places it in `~/Applications/`, installs the same helper and sudoers rule, and starts a user LaunchAgent.
+
+See [`INTEL-MACOS13-VALIDATION.md`](INTEL-MACOS13-VALIDATION.md) for ownership rules and the required Intel hardware checklist.
 
 ## What It Does
 
